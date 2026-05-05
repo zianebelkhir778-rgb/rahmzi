@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>رحمة</title>
+  <!-- استدعاء خط عربي جميل من Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Amiri&family=Scheherazade+New&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff99cc, #ffe6f0, #cc99ff);
+      background-size: 400% 400%;
+      animation: waveBackground 10s ease infinite;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    @keyframes waveBackground {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    .letter {
+      font-size: 80px;
+      font-family: 'Scheherazade New', 'Amiri', serif;
+      color: #fff;
+      text-shadow: 0 0 20px #ff00ff, 0 0 40px #00ffff;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    .bubble {
+      position: absolute;
+      bottom: -50px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ff66cc, #cc0099);
+      animation: floatUp 6s linear forwards;
+    }
+
+    @keyframes floatUp {
+      from {transform: translateY(0) scale(1);}
+      80% {transform: translateY(-90vh) scale(1);}
+      100% {transform: translateY(-100vh) scale(0); opacity: 0;}
+    }
+  </style>
+</head>
+<body>
+  <div id="word"></div>
+
+  <script>
+    const text = "رحمة Rahma";
+    const container = document.getElementById("word");
+    let index = 0;
+    let showing = true;
+
+    function showLetter() {
+      if (showing) {
+        if (index < text.length) {
+          const span = document.createElement("span");
+          span.classList.add("letter");
+          span.textContent = text[index];
+          container.appendChild(span);
+          setTimeout(() => span.style.opacity = 1, 50);
+          index++;
+        } else {
+          showing = false;
+          setTimeout(() => {
+            container.innerHTML = "";
+            index = 0;
+            showing = true;
+          }, 2000);
+        }
+      }
+    }
+    setInterval(showLetter, 500);
+
+    // توليد بالونات/دوائر ملونة
+    function createBubble() {
+      const bubble = document.createElement("div");
+      bubble.classList.add("bubble");
+      bubble.style.left = Math.random() * 100 + "%";
+      bubble.style.background = `radial-gradient(circle, hsl(${Math.random()*360}, 80%, 70%), hsl(${Math.random()*360}, 80%, 40%))`;
+      document.body.appendChild(bubble);
+      bubble.addEventListener("animationend", () => bubble.remove());
+    }
+    setInterval(createBubble, 800);
+  </script>
+</body>
+</html>
+
+
+
